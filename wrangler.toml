@@ -1,0 +1,5 @@
+name = "divine-tech-rate-card"
+pages_build_output_dir = "."
+
+[env.production]
+route = "*"

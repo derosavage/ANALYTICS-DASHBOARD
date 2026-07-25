@@ -10,3 +10,6 @@ __pycache__/
 venv/
 *.log
 .DS_Store
+deriv_data/
+over_under_*.csv
+.ipynb_checkpoints/

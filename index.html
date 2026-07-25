@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rate Card – Divine Tech Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #0a0a0a;
+  font-family: 'Inter', sans-serif;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.page {
+  max-width: 210mm;
+  width: 100%;
+  background: #0d0d0d;
+  border-radius: 24px;
+  padding: 48px 44px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.8);
+}
+
+/* --- Header --- */
+.header {
+  text-align: center;
+  padding-bottom: 28px;
+  border-bottom: 1.5px solid rgba(212,175,55,.35);
+}
+
+.logo-placeholder {
+  width: 72px; height: 72px;
+  margin: 0 auto 16px;
+  border: 2px dashed rgba(212,175,55,.5);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: rgba(212,175,55,.5);
+  text-transform: uppercase;
+}
+
+.company-name {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: 28px;
+  letter-spacing: 2px;
+  color: #fff;
+}
+
+.tagline {
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(212,175,55,.85);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+
+/* --- Gold Divider --- */
+.gold-divider {
+  height: 1.5px;
+  background: linear-gradient(90deg,transparent,rgba(212,175,55,.6),transparent);
+  margin: 32px 0;
+}
+
+/* --- Section Titles --- */
+.section-title {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #D4AF37;
+  margin-bottom: 16px;
+}
+
+/* --- About --- */
+.about-text {
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(255,255,255,.78);
+  max-width: 90%;
+}
+
+/* --- Services Grid (Responsive) --- */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
+}
+
+.service-card {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 14px;
+  padding: 16px 14px;
+  text-align: center;
+  transition: transform .2s, border-color .2s;
+}
+
+.service-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(212,175,55,.3);
+}
+
+.service-icon {
+  font-size: 26px;
+  margin-bottom: 6px;
+}
+
+.service-name {
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.service-price {
+  font-size: 12px;
+  color: #D4AF37;
+  font-weight: 600;
+}
+
+/* --- Add-Ons / Terms / Why / Contact --- */
+.addon-list, .terms-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.addon-list li, .terms-list li {
+  font-size: 13px;
+  color: rgba(255,255,255,.78);
+  padding-left: 14px;
+  position: relative;
+}
+
+.addon-list li::before {
+  content: "•";
+  color: #D4AF37;
+  position: absolute; left: 0;
+}
+
+.terms-list li::before {
+  content: "•";
+  color: #D4AF37;
+  position: absolute; left: 0;
+}
+
+/* --- Why Choose Us --- */
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.why-item {
+  background: rgba(212,175,55,.06);
+  border: 1px solid rgba(212,175,55,.12);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  color: rgba(255,255,255,.85);
+}
+
+.why-item::before {
+  content: "✔ ";
+  color: #D4AF37;
+}
+
+/* --- Contact --- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 32px;
+}
+
+.contact-item {
+  display: flex;
+  gap: 8px;
+  font-size: 13px;
+  color: rgba(255,255,255,.78);
+}
+
+.contact-label {
+  font-weight: 600;
+  color: rgba(212,175,55,.8);
+  min-width: 62px;
+}
+
+.qr-placeholder {
+  grid-column: 2;
+  grid-row: 1 / 5;
+  justify-self: end;
+  align-self: center;
+  width: 80px; height: 80px;
+  border: 1.5px dashed rgba(212,175,55,.4);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: rgba(212,175,55,.4);
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* --- Footer --- */
+.footer {
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255,255,255,.45);
+  letter-spacing: 1px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,.06);
+}
+
+/* --- Print / PDF tweaks --- */
+@media print {
+  body { background: #0a0a0a; padding: 0; }
+  .page { box-shadow: none; border-radius: 0; padding: 40px; }
+  .service-card:hover { transform: none; }
+}
+
+@media (max-width: 600px) {
+  .page { padding: 28px 18px; }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .contact-grid { grid-template-columns: 1fr; }
+  .qr-placeholder { grid-column: auto; grid-row: auto; justify-self: center; margin-top: 12px; }
+  .why-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo-placeholder">Logo</div>
+    <div class="company-name">DIVINE TECH SOLUTIONS</div>
+    <div class="tagline">Building Intelligent Software Solutions</div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="gold-divider"></div>
+  <div class="section-title">About</div>
+  <p class="about-text">Delivering scalable software, AI-powered solutions, cloud infrastructure, and secure systems for startups, businesses, and organizations.</p>
+
+  <!-- SERVICES -->
+  <div class="gold-divider"></div>
+  <div class="section-title">Services &amp; Pricing</div>
+  <div class="services-grid">
+
+    <div class="service-card"><div class="service-icon">&#127760;</div><div class="service-name">Website Development</div><div class="service-price">From KES 20,000</div></div>
+    <div class="service-card"><div class="service-icon">&#128196;</div><div class="service-name">Landing Pages</div><div class="service-price">From KES 12,000</div></div>
+    <div class="service-card"><div class="service-icon">&#127970;</div><div class="service-name">Business Websites</div><div class="service-price">KES 20,000–45,000</div></div>
+    <div class="service-card"><div class="service-icon">&#128187;</div><div class="service-name">Custom Web Apps</div><div class="service-price">From KES 60,000</div></div>
+    <div class="service-card"><div class="service-icon">&#129302;</div><div class="service-name">AI Chatbots &amp; Assistants</div><div class="service-price">From KES 35,000</div></div>
+    <div class="service-card"><div class="service-icon">&#129520;</div><div class="service-name">ML Solutions</div><div class="service-price">From KES 50,000</div></div>
+    <div class="service-card"><div class="service-icon">&#128279;</div><div class="service-name">REST API Development</div><div class="service-price">From KES 20,000</div></div>
+    <div class="service-card"><div class="service-icon">&#128451;</div><div class="service-name">Database Design</div><div class="service-price">From KES 15,000</div></div>
+    <div class="service-card"><div class="service-icon">&#9729;</div><div class="service-name">Cloud Deployment</div><div class="service-price">From KES 15,000</div></div>
+    <div class="service-card"><div class="service-icon">&#128421;</div><div class="service-name">Linux Server Setup</div><div class="service-price">From KES 15,000</div></div>
+    <div class="service-card"><div class="service-icon">&#128267;</div><div class="service-name">Docker Containerization</div><div class="service-price">From KES 12,000</div></div>
+    <div class="service-card"><div class="service-icon">&#128274;</div><div class="service-name">Tailscale VPN Setup</div><div class="service-price">From KES 8,000</div></div>
+    <div class="service-card"><div class="service-icon">&#128295;</div><div class="service-name">Website Maintenance</div><div class="service-price">KES 8,000/mo</div></div>
+    <div class="service-card"><div class="service-icon">&#128736;</div><div class="service-name">Server Administration</div><div class="service-price">KES 10,000/mo</div></div>
+    <div class="service-card"><div class="service-icon">&#128172;</div><div class="service-name">Technical Consultation</div><div class="service-price">KES 3,000/hr</div></div>
+
+  </div>
+
+  <!-- ADD-ON SERVICES -->
+  <div class="gold-divider"></div>
+  <div class="section-title">Add-On Services</div>
+  <ul class="addon-list">
+    <li>Domain Configuration – KES 2,000</li>
+    <li>SSL Installation – KES 2,000</li>
+    <li>Professional Email Setup – KES 3,000</li>
+    <li>Website Speed Optimization – From KES 10,000</li>
+    <li>Bug Fixes – From KES 5,000</li>
+  </ul>
+
+  <!-- PAYMENT TERMS -->
+  <div class="gold-divider"></div>
+  <div class="section-title">Payment Terms</div>
+  <ul class="terms-list">
+    <li>50% deposit before project commencement</li>
+    <li>Remaining 50% upon project completion</li>
+    <li>Milestone payments for large projects</li>
+    <li>Free support during agreed warranty period</li>
+  </ul>
+
+  <!-- WHY CHOOSE US -->
+  <div class="gold-divider"></div>
+  <div class="section-title">Why Choose Us</div>
+  <div class="why-grid">
+    <div class="why-item">Modern Technologies</div>
+    <div class="why-item">Scalable Architecture</div>
+    <div class="why-item">Secure Development</div>
+    <div class="why-item">Fast Delivery</div>
+    <div class="why-item">Reliable Communication</div>
+    <div class="why-item">Ongoing Technical Support</div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="gold-divider"></div>
+  <div class="section-title">Contact</div>
+  <div class="contact-grid">
+    <div class="contact-item"><span class="contact-label">Phone:</span> ___________________</div>
+    <div class="contact-item"><span class="contact-label">Email:</span> ___________________</div>
+    <div class="contact-item"><span class="contact-label">Website:</span> ___________________</div>
+    <div class="contact-item"><span class="contact-label">LinkedIn:</span> ___________________</div>
+    <div class="qr-placeholder">QR Code</div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="gold-divider"></div>
+  <div class="footer">
+    Custom quotes available for enterprise projects.
+  </div>
+
+</div>
+</body>
+</html>
